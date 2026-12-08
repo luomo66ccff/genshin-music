@@ -1,7 +1,7 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-# Absolute by spec. Always the game's canonical origin, never the deployed one: the
-# subpath and beta builds serve these same pages and point crawlers back here too.
-Sitemap: https://genshin-music.specy.app/sitemap.xml
+# March7th fork: this build is served at gsmusic.march7th.cn (vercel.json PUBLIC_CANONICAL_ORIGIN).
+Sitemap: https://gsmusic.march7th.cn/sitemap.xml

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:genshin",
+  "outputDirectory": "build/genshinMusic",
+  "cleanUrls": true,
+  "build": {
+    "env": {
+      "PUBLIC_CANONICAL_ORIGIN": "https://gsmusic.march7th.cn"
+    }
+  }
+}

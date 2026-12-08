@@ -8,6 +8,12 @@
   import { t } from '$i18n/binding.svelte';
   import PageMetadata from './PageMetadata.svelte';
   import { jsonLdScriptTag, softwareApplicationLd } from '$lib/seo';
+  import {
+    IS_MARCH7TH,
+    MARCH7TH_HOME_DESCRIPTION,
+    MARCH7TH_LD,
+    MARCH7TH_SITE_NAME,
+  } from '$lib/march7th';
   import SimpleMenu from './SimpleMenu.svelte';
   import HomeContent from './HomeContent.svelte';
   import HomeAbout from './HomeAbout.svelte';
@@ -56,7 +62,9 @@
     sky: { title: 'home:title_sky', description: 'home:description_sky' },
   } as const;
   const title = $derived(t(metadataKeys[game.id].title));
-  const description = $derived(t(metadataKeys[game.id].description));
+  const description = $derived(
+    IS_MARCH7TH ? MARCH7TH_HOME_DESCRIPTION : t(metadataKeys[game.id].description)
+  );
 </script>
 
 <PageMetadata text={title} {description}>
@@ -67,7 +75,15 @@
        < > and &, so nothing interpolated can close the tag - jsonLdScriptTag ($lib/seo) assembles it.
        test/i18n.test.ts allowlists this one call site and asserts it interpolates no t(). -->
   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-  {@html jsonLdScriptTag({ ...softwareApplicationLd(), description })}
+  {@html jsonLdScriptTag({
+    ...softwareApplicationLd(),
+    description,
+    ...(IS_MARCH7TH ? MARCH7TH_LD : {}),
+  })}
+  {#if IS_MARCH7TH}
+    <meta property="og:site_name" content={MARCH7TH_SITE_NAME} />
+    <meta property="og:locale" content="zh_CN" />
+  {/if}
 </PageMetadata>
 
 <!-- THE SAME RAIL EVERY OTHER PAGE HAS, so the shell never disappears under the user: the home
