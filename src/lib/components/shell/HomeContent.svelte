@@ -41,6 +41,7 @@
   import { IS_BETA } from '$lib/env';
   import type { PagesVersionsKeys } from '$core/PagesVersions';
   import { game } from '$game';
+  import { IS_MARCH7TH } from '$lib/march7th';
   import { ThemeProvider } from '$core/theme/ThemeProvider.svelte';
   import { t } from '$i18n/binding.svelte';
   import AppLink from '../AppLink.svelte';
@@ -564,6 +565,24 @@
   </Row>
   <span class="home-rights">
     {t('home:rights', { company_name: game.display.company.shortName })}
+    {#if IS_MARCH7TH}
+      <!-- March7th fork only ($lib/march7th): AGPL-3.0 section 13 has the modified version served
+           at gsmusic.march7th.cn offer its users the Corresponding Source - this fork, whose main
+           branch is what Vercel deploys - and the upstream it modifies is credited beside it.
+           Literal URLs, as everywhere else in the app: svelte/no-navigation-without-resolve only
+           recognises an external link by its literal href. -->
+      <span class="home-source-notice" lang="zh-CN">
+        本站基于
+        <a href="https://github.com/Specy/genshin-music" target="_blank" rel="noreferrer"
+          >Specy/genshin-music</a
+        >
+        修改，按 AGPL-3.0 开源，源码：<a
+          href="https://github.com/luomo66ccff/genshin-music"
+          target="_blank"
+          rel="noreferrer">luomo66ccff/genshin-music</a
+        >
+      </span>
+    {/if}
   </span>
   <Row gap="0.5rem">
     {@render bottomControls?.()}
@@ -583,6 +602,19 @@
   .home-rights {
     padding: 0 1rem;
     text-align: center;
+  }
+
+  /* March7th fork only: the source offer takes a line of its own under the rights text, and its
+     links have to read as links - App.css strips the underline from every <a>. */
+  .home-source-notice {
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  .home-source-notice a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 
   /* ==================================================================================
